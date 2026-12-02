@@ -1,0 +1,94 @@
+ Guion del sitio web
+Videojuego: Una carrera contra el tiempo
+
+ Inicio
+
+Una carrera contra el tiempo
+
+Un videojuego 2D de estilo pixel art ambientado en una escuela.
+
+ ¡Comienza la aventura!
+
+En esta aventura acompañarás a Nakamura, quien debera recorrer los pasillos de la escuela mientras se enfrenta a distintos obstáculos y desafíos.
+
+ ¿Estás preparado para el desafío?
+
+Salta, esquiva obstáculos y recolecta los objetos necesarios para completar el recorrido.
+
+Pero tene cuidado: el tiempo corre y no alcanza solamente con llegar a la meta. Para conseguir la victoria también tendrás que completar la recolección.
+
+¡Comenza la carrera y ayuda a Nakamura a superar el desafío!
+
+ El proyecto
+
+Conocé el proyecto
+
+¿De qué trata el videojuego?
+
+El jugador deberá acompañar a Nakamura durante una carrera por los pasillos de una escuela. A lo largo del recorrido tendrá que superar diferentes obstáculos y conseguir los objetos necesarios.
+
+ Objetivo del juego
+
+El objetivo es completar el recorrido, esquivando obstáculos y reuniendo todos los objetos requeridos. Para conseguir la victoria, será necesario cumplir con ambas condiciones.
+
+ Inspiración
+
+El videojuego está inspirado en la aventura gráfica Una oportunidad más, compartiendo su protagonista, Nakamura.
+
+A partir de ese universo surgió una nueva propuesta interactiva, en la que el personaje se enfrenta a un desafío diferente: una carrera contra el tiempo.
+
+Integrantes
+
+Pamela Mamani y Azul Ojeda.
+
+Desarrollo del proyecto: diseño, programación y producción de los recursos visuales.
+
+Proceso de producción
+
+El proyecto comenzó con la idea de desarrollar un videojuego de carrera ambientado en una escuela.
+
+Durante el proceso trabajamos en el diseño de los personajes, los escenarios y los objetos que forman parte del recorrido.
+
+También desarrollamos las mecánicas de movimiento, salto, recolección y obstáculos, utilizando p5.js para programar la experiencia interactiva.
+
+La estética pixel art fue elegida para darle al videojuego una identidad visual inspirada en los juegos clásicos.
+
+ Jugar
+
+¡Es hora de jugar!
+
+¿Estás listo para comenzar la carrera?
+
+Ayudá a Nakamura a recorrer los pasillos de la escuela, superar los obstáculos y recolectar los objetos que necesita para ganar.
+
+Cada momento cuenta. Tendrás que prestar atención al recorrido y aprovechar cada oportunidad para completar el objetivo.
+
+¡Recordá que llegar a la meta no es suficiente si no completás la recolección!
+
+ Prepará tus controles
+
+ ¿Cómo jugar?
+
+- Presioná la flecha hacia arriba (↑) para comenzar el juego.
+- Utilizá esa misma tecla para hacer saltar a Nakamura.
+- Saltá los obstáculos que aparecen durante el recorrido.
+- Recolectá los objetos necesarios para completar el objetivo.
+- Llegá a la meta antes de que se termine el tiempo.
+
+ ¿Cómo conseguir la victoria?
+
+Para ganar, Nakamura debe llegar al final del recorrido dentro del tiempo disponible y haber recolectado los objetos necesarios.
+
+Si llegás a la meta, pero no completás la recolección, no conseguirás la victoria.
+
+ ¿Estás preparado?
+
+¡Demostrá tus habilidades, ayudá a Nakamura y completá la carrera!
+
+ Pie de página
+
+Una carrera contra el tiempo
+
+Proyecto final — Diseño Multimedial 2026.
+
+Desarrollado por Pamela Mamani y Azul Ojeda.

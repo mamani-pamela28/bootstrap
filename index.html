@@ -1,0 +1,909 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Una carrera contra el tiempo</title>
+
+    <!-- Framework PaperCSS -->
+    <link rel="stylesheet" href="https://unpkg.com/papercss@1.9.2/dist/paper.min.css">
+
+    <!-- Tipografías -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px;
+        }
+
+        body {
+            background-color: #27B9DF;
+            color: #4934A8;
+            font-family: 'Nunito', sans-serif;
+            font-size: 17px;
+            margin: 0;
+        }
+
+        /* navegación */
+
+        .site-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            min-height: 75px;
+            background-color: #7565C5;
+            border-bottom: 4px solid #4934A8;
+            padding: 12px 35px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+            z-index: 100;
+        }
+
+        .nav-brand {
+            flex: 1;
+        }
+
+        .nav-brand h2 {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 12px;
+            line-height: 1.8;
+            margin: 0;
+            text-align: left;
+        }
+
+        .nav-brand a {
+            color: #FFE94A;
+            text-decoration: none;
+        }
+
+        .menu-links {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 15px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .menu-links li {
+            margin: 0;
+        }
+
+        .menu-links a {
+            display: inline-block;
+            background-color: #E83E83;
+            color: #FFFFFF;
+            border: 2px solid #4934A8;
+            padding: 9px 16px;
+            text-decoration: none;
+            font-weight: 800;
+            border-radius: 3px;
+            box-shadow: 3px 3px 0 #4934A8;
+            transition: 0.2s;
+        }
+
+        .menu-links a:hover {
+            background-color: #FFE94A;
+            color: #4934A8;
+        }
+
+        /* contenedor */
+
+        .paper.container {
+            background-color: #7565C5;
+            color: #FFFFFF;
+            max-width: 1150px;
+            width: calc(100% - 30px);
+            padding: 30px;
+            margin: 105px auto 25px;
+            border: 3px solid #4934A8;
+            box-shadow: 6px 6px 0 #E83E83;
+        }
+
+        /* encabezado */
+
+        header {
+            background-color: #FFE94A;
+            border: 4px solid #4934A8;
+            padding: 45px 25px;
+            margin-bottom: 35px;
+            text-align: center;
+            box-shadow: 5px 5px 0 #E83E83;
+        }
+
+        header p {
+            color: #4934A8;
+            max-width: 750px;
+            margin: 15px auto;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Press Start 2P', cursive;
+            line-height: 1.8;
+            text-align: center;
+        }
+
+        h1 {
+            color: #E83E83;
+            font-size: 25px;
+            text-shadow: 2px 2px #4934A8;
+        }
+
+        h2 {
+            color: #E83E83;
+            font-size: 20px;
+            margin: 0 0 30px;
+        }
+
+        h3 {
+            color: #4934A8;
+            font-size: 14px;
+            margin: 25px 0 18px;
+        }
+
+        p, li {
+            color: #4934A8;
+            line-height: 1.8;
+        }
+
+        /* sección */
+
+        section {
+            background-color: #FFF09A;
+            border: 3px solid #4934A8;
+            padding: 35px;
+            margin-bottom: 35px;
+            box-shadow: 5px 5px 0 #27B9DF;
+        }
+
+        section p {
+            margin-bottom: 16px;
+        }
+
+        .article {
+            padding: 5px;
+        }
+
+        .text-lead {
+            font-size: 19px;
+            font-weight: 800;
+        }
+
+        /* columnas */
+
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: stretch;
+            margin: 20px -10px;
+        }
+
+        .row > .col {
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* tarjetas de imágenes */
+
+        .card {
+            height: 100%;
+            width: 100%;
+            background-color: #BDEFFC;
+            border: 3px solid #E83E83;
+            padding: 8px;
+            box-shadow: 4px 4px 0 #4934A8;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card img {
+            width: 100%;
+            height: 230px;
+            object-fit: contain;
+            background-color: #BDEFFC;
+            display: block;
+        }
+
+        .galeria .card img {
+            height: 210px;
+        }
+
+        /* descripción del proyecto */
+
+        .descripcion-proyecto {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .descripcion-proyecto .article {
+            padding: 5px 15px;
+        }
+
+        .descripcion-proyecto h3 {
+            text-align: left;
+        }
+
+        /* integrantes */
+
+        .integrantes-col {
+            align-items: center;
+            justify-content: center;
+        }
+
+        .integrantes {
+            background-color: #BDEFFC;
+            border: 3px solid #E83E83;
+            padding: 22px;
+            width: 100%;
+            max-width: 480px;
+            margin: 15px auto;
+            box-shadow: 4px 4px 0 #4934A8;
+            text-align: center;
+        }
+
+        .integrantes h3 {
+            margin-top: 5px;
+        }
+
+        #infoIntegrantes {
+            background-color: #FFF09A;
+            border: 2px solid #4934A8;
+            padding: 12px;
+            margin-top: 20px;
+            text-align: left;
+        }
+
+        /* proceso */
+
+        .proceso {
+            max-width: 900px;
+            margin: 30px auto;
+        }
+
+        .proceso h3 {
+            text-align: left;
+        }
+
+        /* botones */
+
+        .botones {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 35px auto 10px;
+            text-align: center;
+        }
+
+        a.paper-btn,
+        button.paper-btn {
+            display: inline-block;
+            min-width: 190px;
+            padding: 12px 20px;
+            margin: 5px;
+            background-color: #E83E83;
+            color: #FFFFFF;
+            border: 3px solid #4934A8;
+            border-radius: 3px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 16px;
+            font-weight: 800;
+            text-align: center;
+            text-decoration: none;
+            box-shadow: 4px 4px 0 #4934A8;
+            transition: 0.2s;
+            cursor: pointer;
+        }
+
+        a.paper-btn:hover,
+        button.paper-btn:hover {
+            background-color: #4934A8;
+            color: #FFFFFF;
+            transform: translateY(-2px);
+        }
+
+        ul li {
+            margin-bottom: 12px;
+        }
+
+        hr {
+            width: 100%;
+            border: 0;
+            border-top: 3px solid #FFE94A;
+            margin: 40px 0;
+        }
+
+        /* organización de la parte final */
+
+        .jugar-intro {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .jugar-intro .article {
+            padding: 10px 15px;
+        }
+
+        .controles-info {
+            background-color: #BDEFFC;
+            border: 2px solid #E83E83;
+            box-shadow: 4px 4px 0 #4934A8;
+            padding: 20px;
+            height: 100%;
+        }
+
+        .controles-info h3 {
+            margin-top: 5px;
+        }
+
+        .cierre-juego {
+            max-width: 750px;
+            margin: 35px auto 10px;
+            text-align: center;
+        }
+
+        .cierre-juego p {
+            font-weight: 700;
+        }
+
+        /* pie de página */
+
+        footer {
+            background-color: #4934A8;
+            border: 3px solid #27B9DF;
+            padding: 25px 20px;
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        footer p {
+            color: #FFFFFF;
+            margin: 8px;
+            font-weight: 700;
+            line-height: 1.6;
+        }
+
+        footer p:first-child {
+            color: #FFE94A;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+
+        /* pantallas pequeñas */
+
+        @media (max-width: 750px) {
+
+            .site-nav {
+                flex-direction: column;
+                gap: 12px;
+                position: relative;
+                padding: 15px;
+            }
+
+            .nav-brand {
+                flex: none;
+            }
+
+            .nav-brand h2 {
+                text-align: center;
+                font-size: 11px;
+            }
+
+            .menu-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 10px;
+            }
+
+            .menu-links a {
+                padding: 8px 12px;
+                font-size: 14px;
+            }
+
+            .paper.container {
+                margin-top: 25px;
+                padding: 15px;
+                width: calc(100% - 20px);
+            }
+
+            section {
+                padding: 20px 15px;
+            }
+
+            h1 {
+                font-size: 18px;
+            }
+
+            h2 {
+                font-size: 15px;
+            }
+
+            h3 {
+                font-size: 11px;
+            }
+
+            .card img,
+            .galeria .card img {
+                height: 190px;
+            }
+
+            a.paper-btn,
+            button.paper-btn {
+                width: 100%;
+                max-width: 280px;
+            }
+
+            .controles-info {
+                padding: 15px;
+            }
+
+            footer {
+                padding: 20px 12px;
+            }
+
+            footer p:first-child {
+                font-size: 10px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- menu -->
+    <nav class="border site-nav">
+
+        <div class="nav-brand">
+            <h2>
+                <a href="#inicio">Una carrera contra el tiempo</a>
+            </h2>
+        </div>
+
+        <ul class="menu-links">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#proyecto">El proyecto</a></li>
+            <li><a href="#jugar">Jugar</a></li>
+        </ul>
+
+    </nav>
+
+
+    <div class="paper container">
+
+        <!-- sección 1: inicio -->
+        <header id="inicio">
+
+            <h1>Una carrera contra el tiempo</h1>
+
+            <p class="text-lead">
+                Un videojuego 2D de estilo pixel art ambientado en una escuela.
+            </p>
+
+        </header>
+
+
+        <main>
+
+            <section>
+
+                <div class="row">
+
+                    <div class="md-7 sm-12 col">
+
+                        <article class="article">
+
+                            <h2>¡Comienza la aventura!</h2>
+
+                            <p>
+                                En esta aventura acompañarás a Nakamura, quien deberá recorrer los pasillos de la escuela mientras se enfrenta a distintos obstáculos y desafíos.
+                            </p>
+
+                            <h3>¿Estás preparado para el desafío?</h3>
+
+                            <p>
+                                Saltá, esquivá obstáculos y recolectá los objetos necesarios para completar el recorrido.
+                            </p>
+
+                            <p>
+                                Pero tené cuidado: el tiempo corre y no alcanza solamente con llegar a la meta. Para conseguir la victoria también tendrás que completar la recolección.
+                            </p>
+
+                            <p>
+                                ¡Comenzá la carrera y ayudá a Nakamura a superar el desafío!
+                            </p>
+
+                        </article>
+
+                    </div>
+
+                    <div class="md-5 sm-12 col">
+
+                        <div class="card">
+                            <img src="img/p1img1.png" alt="Imagen de inicio del videojuego">
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <h3>El videojuego</h3>
+
+                <div class="row galeria">
+
+                    <div class="md-6 sm-12 col">
+
+                        <div class="card">
+                            <img src="img/p1img2.png" alt="Personaje Nakamura">
+                        </div>
+
+                    </div>
+
+                    <div class="md-6 sm-12 col">
+
+                        <div class="card">
+                            <img src="img/p1img3.png" alt="Imagen del recorrido del videojuego">
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="botones">
+
+                    <a class="paper-btn" href="#proyecto">
+                        Conocer el proyecto
+                    </a>
+
+                    <a class="paper-btn" href="#jugar">
+                        Jugar ahora
+                    </a>
+
+                </div>
+
+            </section>
+
+
+            <hr>
+
+            <!-- sección 2: el proyecto -->
+            <section id="proyecto">
+
+                <h2>Conocé el proyecto</h2>
+
+
+                <div class="descripcion-proyecto">
+
+                    <article class="article">
+
+                        <h3>¿De qué trata el videojuego?</h3>
+
+                        <p>
+                            El jugador deberá acompañar a Nakamura durante una carrera por los pasillos de una escuela. A lo largo del recorrido tendrá que superar diferentes obstáculos y conseguir los objetos necesarios.
+                        </p>
+
+                        <h3>Objetivo del juego</h3>
+
+                        <p>
+                            El objetivo es completar el recorrido, esquivando obstáculos y reuniendo todos los objetos requeridos. Para conseguir la victoria, será necesario cumplir con ambas condiciones.
+                        </p>
+
+                        <h3>Inspiración</h3>
+
+                        <p>
+                            El videojuego está inspirado en la aventura gráfica <strong>Una oportunidad más</strong>, compartiendo su protagonista, Nakamura.
+                        </p>
+
+                        <p>
+                            A partir de ese universo surgió una nueva propuesta interactiva, en la que el personaje se enfrenta a un desafío diferente: una carrera contra el tiempo.
+                        </p>
+
+                    </article>
+
+                </div>
+
+
+                <!-- integrantes -->
+
+                <div class="row">
+
+                    <div class="md-12 sm-12 col integrantes-col">
+
+                        <div class="integrantes">
+
+                            <h3>Integrantes</h3>
+
+                            <button class="paper-btn" type="button" onclick="mostrarIntegrantes()" aria-expanded="false" id="botonIntegrantes">
+                                Conocer a las integrantes
+                            </button>
+
+                            <div id="infoIntegrantes" style="display: none;">
+
+                                <p>
+                                    <strong>Pamela Mamani y Azul Ojeda</strong>
+                                </p>
+
+                                <p>
+                                    Desarrollo del proyecto: diseño, programación y producción de los recursos visuales.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="proceso">
+
+                    <h3>Proceso de producción</h3>
+
+                    <p>
+                        El proyecto comenzó con la idea de desarrollar un videojuego de carrera ambientado en una escuela.
+                    </p>
+
+                    <p>
+                        Durante el proceso trabajamos en el diseño de los personajes, los escenarios y los objetos que forman parte del recorrido.
+                    </p>
+
+                    <p>
+                        También desarrollamos las mecánicas de movimiento, salto, recolección y obstáculos, utilizando p5.js para programar la experiencia interactiva.
+                    </p>
+
+                    <p>
+                        La estética pixel art fue elegida para darle al videojuego una identidad visual inspirada en los juegos clásicos.
+                    </p>
+
+                </div>
+
+
+                <h3>Imágenes del proyecto</h3>
+
+                <div class="row galeria">
+
+                    <div class="md-4 sm-12 col">
+
+                        <div class="card">
+                            <img src="img/p2img1.png" alt="Imagen del videojuego">
+                        </div>
+
+                    </div>
+
+                    <div class="md-4 sm-12 col">
+
+                        <div class="card">
+                            <img src="img/p2img2.png" alt="Aventura gráfica Una oportunidad más">
+                        </div>
+
+                    </div>
+
+                    <div class="md-4 sm-12 col">
+
+                        <div class="card">
+                            <img src="img/p2img3.png" alt="Proceso de producción del videojuego">
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="botones">
+
+                    <a class="paper-btn" href="#inicio">
+                        Volver al inicio
+                    </a>
+
+                    <a class="paper-btn" href="#jugar">
+                        Ir a jugar
+                    </a>
+
+                </div>
+
+            </section>
+
+
+            <hr>
+
+            <!--sección 3: JUGAR-->
+            <section id="jugar">
+
+                <h2>¡Es hora de jugar!</h2>
+
+
+                <div class="jugar-intro">
+
+                    <div class="row">
+
+                        <div class="md-7 sm-12 col">
+
+                            <article class="article">
+
+                                <p class="text-lead">
+                                    ¿Estás listo para comenzar la carrera?
+                                </p>
+
+                                <p>
+                                    Ayudá a Nakamura a recorrer los pasillos de la escuela, superar los obstáculos y recolectar los objetos que necesita para ganar.
+                                </p>
+
+                                <p>
+                                    Cada momento cuenta. Tendrás que prestar atención al recorrido y aprovechar cada oportunidad para completar el objetivo.
+                                </p>
+
+                                <p>
+                                    ¡Recordá que llegar a la meta no es suficiente si no completás la recolección!
+                                </p>
+
+                            </article>
+
+                        </div>
+
+                        <div class="md-5 sm-12 col">
+
+                            <div class="card">
+                                <img src="img/p3img1.png" alt="Nakamura durante la carrera">
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <h3>Prepará tus controles</h3>
+
+                <div class="row galeria">
+
+                    <div class="md-6 sm-12 col">
+
+                        <div class="card">
+                            <img src="img/p3img2.png" alt="Tecla de flecha hacia arriba">
+                        </div>
+
+                    </div>
+
+                    <div class="md-6 sm-12 col">
+
+                        <div class="card">
+                            <img src="img/p3img3.png" alt="Pantalla de derrota del videojuego">
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="row">
+
+                    <div class="md-6 sm-12 col">
+
+                        <div class="controles-info">
+
+                            <h3>¿Cómo jugar?</h3>
+
+                            <ul>
+                                <li>Presioná la flecha hacia arriba (↑) para comenzar el juego.</li>
+                                <li>Utilizá esa misma tecla para hacer saltar a Nakamura.</li>
+                                <li>Saltá los obstáculos que aparecen durante el recorrido.</li>
+                                <li>Recolectá los objetos necesarios para completar el objetivo.</li>
+                                <li>Llegá a la meta antes de que se termine el tiempo.</li>
+                            </ul>
+
+                        </div>
+
+                    </div>
+
+                    <div class="md-6 sm-12 col">
+
+                        <div class="controles-info">
+
+                            <h3>¿Cómo conseguir la victoria?</h3>
+
+                            <p>
+                                Para ganar, Nakamura debe llegar al final del recorrido dentro del tiempo disponible y haber recolectado los objetos necesarios.
+                            </p>
+
+                            <p>
+                                Si llegás a la meta, pero no completás la recolección, no conseguirás la victoria.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="cierre-juego">
+
+                    <h3>¿Estás preparado?</h3>
+
+                    <p>
+                        ¡Demostra tus habilidades, ayuda a Nakamura y completa la carrera!
+                    </p>
+
+                    <div class="botones">
+
+                        <!-- Aquí irá el enlace real al videojuego -->
+
+                        <a class="paper-btn" href="https://mamani-pamela28.github.io/juegopmiiw/" target="_blank"> 
+                            Jugar ahora
+                        </a>
+
+                        <a class="paper-btn" href="#inicio">
+                            Volver al inicio
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+
+        <!-- pie de página -->
+        <footer>
+
+            <p>Una carrera contra el tiempo</p>
+
+            <p>Proyecto final — Diseño Multimedial 2026.</p>
+
+            <p>Desarrollado por Pamela Mamani y Azul Ojeda.</p>
+
+        </footer>
+
+    </div>
+
+
+    <script>
+
+        function mostrarIntegrantes() {
+
+            let informacion = document.getElementById("infoIntegrantes");
+            let boton = document.getElementById("botonIntegrantes");
+
+            if (informacion.style.display === "none") {
+
+                informacion.style.display = "block";
+                boton.setAttribute("aria-expanded", "true");
+
+            } else {
+
+                informacion.style.display = "none";
+                boton.setAttribute("aria-expanded", "false");
+
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>
